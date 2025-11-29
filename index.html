@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dagmach Electrical Enterprises | Professional Electrical Solutions</title>
+    <meta name="description" content="Licensed and insured electrical services. From design to commissioning, we power your vision safely.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1B3A6B', // Deep Blue
+                        secondary: '#FF6B35', // Burnt Orange
+                        dark: '#0F172A', // Slate 900
+                        light: '#F8FAFC', // Slate 50
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        header: ['Poppins', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'blueprint': "linear-gradient(#1B3A6B 2px, transparent 2px), linear-gradient(90deg, #1B3A6B 2px, transparent 2px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Blueprint Pattern Overlay */
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .bg-pattern-dark {
+            background-color: #1B3A6B;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 1;
+        }
+
+        /* Diagonal Section Divider */
+        .clip-diagonal {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .clip-diagonal-reverse {
+            clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Smooth Image Loading */
+        img {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-white selection:bg-secondary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-primary text-white flex items-center justify-center rounded-lg shadow-lg">
+                        <i data-lucide="zap" class="w-6 h-6 fill-current"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-header font-bold text-xl text-primary leading-none tracking-tight">DAGMACH</span>
+                        <span class="text-xs font-bold text-secondary tracking-widest uppercase">Electrical</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="font-medium text-slate-600 hover:text-primary transition-colors">Services</a>
+                    <a href="#work" class="font-medium text-slate-600 hover:text-primary transition-colors">Our Work</a>
+                    <a href="#process" class="font-medium text-slate-600 hover:text-primary transition-colors">Process</a>
+                    <a href="#contact" class="bg-secondary hover:bg-orange-600 text-white px-6 py-2.5 rounded-md font-semibold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Get Free Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-700 hover:text-primary focus:outline-none p-2">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">Services</a>
+                <a href="#work" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">Our Work</a>
+                <a href="#process" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md">Process</a>
+                <a href="#contact" class="block mt-4 text-center px-3 py-3 text-base font-bold bg-secondary text-white rounded-md shadow-sm">Get Free Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-20 lg:min-h-[90vh] flex items-center bg-primary overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 bg-pattern-dark opacity-10 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-black/40 to-transparent pointer-events-none z-10"></div>
+
+        <!-- Hero Image Background (Darkened) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=2069&auto=format&fit=crop"
+                 alt="Electrician working on switchboard"
+                 class="w-full h-full object-cover opacity-20 mix-blend-overlay">
+        </div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Text Content -->
+            <div class="space-y-8 animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 rounded-full text-white text-sm font-semibold tracking-wide">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-secondary"></i>
+                    Licensed & Insured
+                </div>
+
+                <h1 class="font-header text-5xl lg:text-7xl font-bold text-white leading-tight">
+                    Powering Your <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-yellow-400">Vision, Safely</span>
+                </h1>
+
+                <p class="text-xl text-slate-200 max-w-lg leading-relaxed border-l-4 border-secondary pl-6">
+                    Complete electrical solutions from design to commissioning. We don't just wire buildings; we engineer reliability.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#contact" class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-bold rounded-lg text-white bg-secondary hover:bg-orange-600 md:text-lg shadow-lg hover:shadow-orange-500/30 transition-all transform hover:-translate-y-1">
+                        Get Free Quote
+                    </a>
+                    <a href="#services" class="inline-flex justify-center items-center px-8 py-4 border-2 border-slate-400/30 text-base font-bold rounded-lg text-white hover:bg-white/10 md:text-lg backdrop-blur-sm transition-all">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Feature Image (Floating) -->
+            <div class="hidden lg:block relative">
+                <img src="electician_hero.png"
+                     alt="Professional electrician"
+                     class="w-full h-auto object-contain">
+            </div>
+        </div>
+
+        <!-- Bottom Wave -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(100%+1.3px)] h-[60px] fill-white">
+                <path d="M1200 120L0 16.48 0 0 1200 0 1200 120z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-secondary font-bold uppercase tracking-widest text-sm mb-2">Our Expertise</h2>
+                <h3 class="font-header text-4xl font-bold text-primary mb-6">Comprehensive Electrical Services</h3>
+                <p class="text-slate-600 text-lg">From complex industrial layouts to residential upgrades, we bring technical precision to every connection.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-slate-100 rounded-bl-full -mr-4 -mt-4 transition-colors group-hover:bg-orange-50"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-white text-secondary rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="pencil-ruler" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-header text-xl font-bold text-primary mb-3">Electrical Design</h4>
+                        <p class="text-slate-600 leading-relaxed mb-4">Custom system architecture and load calculation for efficiency and safety compliance.</p>
+                        <a href="#contact" class="inline-flex items-center text-secondary font-semibold text-sm hover:text-orange-700">Get a Consult <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-white text-secondary rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="hammer" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-header text-xl font-bold text-primary mb-3">Supply & Installation</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">Sourcing top-tier components and executing seamless installations for longevity.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-white text-secondary rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="clipboard-check" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-header text-xl font-bold text-primary mb-3">Testing & Commissioning</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">Rigorous safety testing, compliance certification, and final system commissioning.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-white text-secondary rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="building-2" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-header text-xl font-bold text-primary mb-3">Commercial & Residential</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">Scalable solutions ranging from office complexes to bespoke home automation.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 bg-white text-secondary rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="settings" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-header text-xl font-bold text-primary mb-3">Switchboard Upgrades</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">Modernizing aging panels with safety switches, surge protection, and smart metering.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300 border-l-4 border-l-secondary">
+                    <div class="w-14 h-14 bg-white text-secondary rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="siren" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="font-header text-xl font-bold text-primary mb-3">Emergency Services</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">24/7 rapid response for critical electrical failures and hazardous situations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-primary text-white clip-diagonal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                <!-- Content -->
+                <div>
+                    <h2 class="font-header text-4xl font-bold mb-8">Why Dagmach?</h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center text-secondary border border-secondary/30">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Licensed Professionals</h3>
+                                <p class="text-slate-300">Our team holds current high-voltage certifications and adheres to the strictest building codes.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center text-secondary border border-secondary/30">
+                                <i data-lucide="shield-lightning" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Safety-First Approach</h3>
+                                <p class="text-slate-300">Zero compromise on safety. We use rigorous testing protocols before signing off on any job.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center text-secondary border border-secondary/30">
+                                <i data-lucide="badge-dollar-sign" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Transparent Pricing</h3>
+                                <p class="text-slate-300">Detailed breakdowns, no hidden fees. You know exactly what you're paying for.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <div class="flex items-center gap-6">
+                                <div>
+                                    <span class="block text-3xl font-bold text-secondary">500+</span>
+                                    <span class="text-sm text-slate-400">Projects Completed</span>
+                                </div>
+                                <div class="w-px h-12 bg-slate-600"></div>
+                                <div>
+                                    <span class="block text-3xl font-bold text-secondary">100%</span>
+                                    <span class="text-sm text-slate-400">Safety Record</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract Visual -->
+                <div class="relative hidden lg:block h-full min-h-[500px] bg-slate-800 rounded-lg overflow-hidden border border-white/10 shadow-2xl">
+                    <!-- Faux Blueprint lines CSS -->
+                     <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+                     <!-- Centered content -->
+                     <div class="absolute inset-0 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=2069&auto=format&fit=crop" class="w-full h-full object-cover mix-blend-overlay opacity-60" alt="Electrical tools">
+                        <div class="absolute bg-secondary px-6 py-4 rounded shadow-lg">
+                            <p class="font-header font-bold text-2xl text-white">Quality Guarantee</p>
+                        </div>
+                     </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase (Masonry) -->
+    <section id="work" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-secondary font-bold uppercase tracking-widest text-sm mb-2">Portfolio</h2>
+                    <h3 class="font-header text-4xl font-bold text-primary">Our Work in Action</h3>
+                </div>
+                <div class="hidden md:block pb-2">
+                    <span class="text-slate-500 italic">Real projects, real results.</span>
+                </div>
+            </div>
+
+            <!-- Masonry Grid Layout -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+
+                <!-- Item 1 -->
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?q=80&w=1000&auto=format&fit=crop" alt="Modern switchboard" class="w-full h-auto transform transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            <h4 class="font-bold text-lg">Industrial Panel Upgrade</h4>
+                            <p class="text-sm text-slate-200">Switchboard modernization</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 (Tall) -->
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab6245b0262?q=80&w=1000&auto=format&fit=crop" alt="Electrician testing" class="w-full h-auto transform transition duration-500 group-hover:scale-105">
+                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            <h4 class="font-bold text-lg">Safety Testing</h4>
+                            <p class="text-sm text-slate-200">Commercial compliance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1558402529-d2638a7023e9?q=80&w=1000&auto=format&fit=crop" alt="Wiring install" class="w-full h-auto transform transition duration-500 group-hover:scale-105">
+                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            <h4 class="font-bold text-lg">Residential Wiring</h4>
+                            <p class="text-sm text-slate-200">New build installation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1563770095-39d468f9a51d?q=80&w=1000&auto=format&fit=crop" alt="Lighting install" class="w-full h-auto transform transition duration-500 group-hover:scale-105">
+                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            <h4 class="font-bold text-lg">Smart Lighting</h4>
+                            <p class="text-sm text-slate-200">Office automation</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Item 5 -->
+                 <div class="break-inside-avoid relative group rounded-xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop" alt="Office interior" class="w-full h-auto transform transition duration-500 group-hover:scale-105">
+                     <div class="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-white transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                            <h4 class="font-bold text-lg">Corporate Fitout</h4>
+                            <p class="text-sm text-slate-200">Full data & power</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section id="process" class="py-24 bg-white bg-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="font-header text-3xl font-bold text-primary">How We Work</h3>
+            </div>
+
+            <!-- Responsive Timeline -->
+            <div class="relative">
+                <!-- Desktop Horizontal Line -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -translate-y-1/2 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative z-10">
+
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-secondary text-primary flex items-center justify-center text-xl font-bold shadow-lg mb-4 group-hover:bg-secondary group-hover:text-white transition-colors">1</div>
+                        <h4 class="font-bold text-lg text-primary mb-2">Consult & Quote</h4>
+                        <p class="text-sm text-slate-600 px-2">We assess your needs onsite and provide a detailed, transparent price.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-slate-200 text-slate-400 flex items-center justify-center text-xl font-bold shadow-lg mb-4 group-hover:border-secondary transition-colors">2</div>
+                        <h4 class="font-bold text-lg text-primary mb-2">Design</h4>
+                        <p class="text-sm text-slate-600 px-2">Custom component selection and safety planning tailored to your layout.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-slate-200 text-slate-400 flex items-center justify-center text-xl font-bold shadow-lg mb-4 group-hover:border-secondary transition-colors">3</div>
+                        <h4 class="font-bold text-lg text-primary mb-2">Install</h4>
+                        <p class="text-sm text-slate-600 px-2">Professional installation by licensed electricians wearing full PPE.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-slate-200 text-slate-400 flex items-center justify-center text-xl font-bold shadow-lg mb-4 group-hover:border-secondary transition-colors">4</div>
+                        <h4 class="font-bold text-lg text-primary mb-2">Test</h4>
+                        <p class="text-sm text-slate-600 px-2">Rigorous circuit testing and certification issuance.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="w-16 h-16 rounded-full bg-white border-4 border-slate-200 text-slate-400 flex items-center justify-center text-xl font-bold shadow-lg mb-4 group-hover:border-secondary transition-colors">5</div>
+                        <h4 class="font-bold text-lg text-primary mb-2">Support</h4>
+                        <p class="text-sm text-slate-600 px-2">Ongoing maintenance and support whenever you need it.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="py-20 bg-dark relative overflow-hidden" id="contact">
+        <div class="absolute inset-0">
+             <img src="https://images.unsplash.com/photo-1565514020126-5d637c3528b6?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-20" alt="City lights at night">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/60"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <h2 class="font-header text-4xl md:text-5xl font-bold text-white mb-6">Ready to Power Your Project?</h2>
+            <p class="text-xl text-slate-200 mb-10 max-w-2xl mx-auto">Get reliable, professional electrical service today. No obligation quotes.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-secondary hover:bg-orange-600 text-white font-bold py-4 px-10 rounded-lg shadow-lg hover:shadow-orange-500/50 transition-all transform hover:-translate-y-1 text-lg flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5"></i> Contact Us Now
+                </button>
+                <button class="bg-transparent border-2 border-white text-white font-bold py-4 px-10 rounded-lg hover:bg-white hover:text-primary transition-colors text-lg">
+                    View Service Area
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-primary text-white flex items-center justify-center rounded shadow-lg">
+                            <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <span class="font-header font-bold text-xl tracking-tight">DAGMACH</span>
+                    </div>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Professional, licensed electrical contracting for residential, commercial, and industrial clients. Safety and quality are our currency.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-400 hover:text-secondary transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-secondary transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-secondary transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-header font-bold text-lg mb-6 text-white border-b border-slate-700 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-secondary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-secondary"></i> Home</a></li>
+                        <li><a href="#services" class="text-slate-400 hover:text-secondary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-secondary"></i> Services</a></li>
+                        <li><a href="#work" class="text-slate-400 hover:text-secondary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-secondary"></i> Our Work</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-secondary transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-secondary"></i> Contact Quote</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-header font-bold text-lg mb-6 text-white border-b border-slate-700 pb-2 inline-block">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-secondary mt-1"></i>
+                            <div>
+                                <span class="block text-slate-400 text-sm">Emergency (24/7)</span>
+                                <a href="tel:+1234567890" class="text-white font-bold hover:text-secondary transition-colors">(555) 123-4567</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-secondary mt-1"></i>
+                            <div>
+                                <span class="block text-slate-400 text-sm">Email Us</span>
+                                <a href="mailto:info@dagmach.com" class="text-white hover:text-secondary transition-colors">info@dagmach.com</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-secondary mt-1"></i>
+                            <span class="text-slate-400">Serving Metro Region & Surrounding Industrial Parks</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">&copy; 2024 Dagmach Electrical Enterprises. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                    <span>Lic #EC12345</span>
+                    <span class="w-1 h-1 bg-slate-500 rounded-full"></span>
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
